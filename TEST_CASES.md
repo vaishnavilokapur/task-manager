@@ -1,6 +1,6 @@
 # Test Cases — AI-Powered Task & Productivity Management System
 
-## 1. Backend API & Security Test Cases (`server/tests/api.test.js`)
+## 1. Backend API & Security Test Cases (`backend/tests/api.test.js`)
 
 | ID | Category | Test Case | Expected Result |
 |---|---|---|---|
@@ -27,7 +27,7 @@
 
 ---
 
-## 2. Frontend Test Cases (`client/src/tests/app.test.jsx`)
+## 2. Frontend Test Cases (`frontend/src/tests/app.test.jsx`)
 
 | ID | Area | Test Case | Expected Result |
 |---|---|---|---|
@@ -45,6 +45,6 @@
 | ID | Check | Scope | Expected Result |
 |---|---|---|---|
 | INT-01 | Live Vite + Express + MongoDB | Run all 14 user workflows through `http://localhost:5173/api` -> `http://localhost:5000` | All 14 workflows pass end-to-end (registration, login, logout revocation, CRUD, search/filter/sort, dashboard stats, AI endpoints, user isolation) |
-| SEC-01 | Secret Hygiene | Scan `client/src/` and `.gitignore` | Zero secrets/API keys in frontend code; `.env*` ignored in `.gitignore` |
-| BLD-01 | Production Build | Run `vite build` in `client/` | Clean production bundle with zero build errors |
+| SEC-01 | Secret Hygiene | Scan `frontend/src/` and `.gitignore` | Zero secrets/API keys in frontend code; `.env*` ignored in `.gitignore` |
+| BLD-01 | Production Build | Run `vite build` in `frontend/` | Clean production bundle with zero build errors |
 

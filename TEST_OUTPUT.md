@@ -5,7 +5,7 @@
 
 ---
 
-## 1. Backend Automated Test Suite (`server/`)
+## 1. Backend Automated Test Suite (`backend/`)
 
 **Command:** `npm test` (`node --test tests/api.test.js` using `supertest` and `mongodb-memory-server`)  
 **Result:** **PASS — 16 / 16 tests passed across 7 suites (0 failed, 0 skipped)** in `3118.89 ms`.
@@ -56,16 +56,16 @@
 
 ---
 
-## 2. Frontend Automated Test Suite (`client/`)
+## 2. Frontend Automated Test Suite (`frontend/`)
 
 **Command:** `npm test` (`vitest run` with JSDOM & `@testing-library/react`; API modules mocked via `vi.mock`)  
 **Result:** **PASS — 7 / 7 tests passed (1 test file)** in `5.74 s`.
 
 ```text
-> client@1.0.0 test
+> frontend@1.0.0 test
 > vitest run
 
- RUN  v5.1.2 C:/Users/Asus/Desktop/vaishnavifullstack/client
+ RUN  v5.1.2 C:/Users/Asus/Desktop/vaishnavifullstack/frontend
 
  ✓ src/tests/app.test.jsx (7 tests) 3218ms
    ✓ TaskFlow AI Frontend Integration & UI Tests (7)
@@ -84,7 +84,7 @@
 
 ---
 
-## 3. Frontend Production Build (`client/`)
+## 3. Frontend Production Build (`frontend/`)
 
 **Command:** `npm run build` (`vite build`)  
 **Result:** **PASS** in `2.85 s`.
@@ -134,7 +134,7 @@ ALL 14 LIVE INTEGRATION WORKFLOWS PASSED!
 | Protected Routes | Backend `authenticate` middleware + React `ProtectedRoute`; verified in BE-08/BE-10 & FE-01 | Verified |
 | Cross-User Task Isolation | Queries scoped by `{ _id, user: req.user._id }`; verified in BE-13 & INT-01 | Verified |
 | Input Validation & Sanitization | Strict Zod schemas strip unknown fields and reject `$ne`/`$gt` operator objects & invalid ObjectIds (`400`) | Verified |
-| Environment & Credential Protection | `.gitignore` ignores `.env*`; `Select-String` scan confirmed zero `AI_API_KEY` / `JWT_SECRET` / `MONGODB_URI` in `client/src/` | Verified |
+| Environment & Credential Protection | `.gitignore` ignores `.env*`; scan confirmed zero `AI_API_KEY` / `JWT_SECRET` / `MONGODB_URI` in `frontend/src/` | Verified |
 | CORS & Security Headers | `helmet()` + explicit `CLIENT_URL` allowlist (`methods`, `allowedHeaders`, `credentials: true`); verified in BE-19 | Verified |
 
 ---

@@ -30,7 +30,7 @@ A full-stack MERN (MongoDB, Express.js, React.js, Node.js) task and productivity
 
 ## Project Overview
 
-**TaskFlow AI** helps individuals organize daily work, track deadlines and completion rates, and turn vague or large goals into structured, actionable checklists. The application follows an MVC architecture on the backend (`server/`) and a modular React SPA on the frontend (`client/`), communicating over a secured JSON REST API.
+**TaskFlow AI** helps individuals organize daily work, track deadlines and completion rates, and turn vague or large goals into structured, actionable checklists. The application follows an MVC architecture on the backend (`backend/`) and a modular React SPA on the frontend (`frontend/`), communicating over a secured JSON REST API.
 
 ---
 
@@ -79,100 +79,53 @@ Conventional to-do apps often store flat lists of titles without helping users c
 ## Project Folder Structure
 
 ```text
-vaishnavifullstack/
-├── README.md
-├── TEST_CASES.md
-├── TEST_OUTPUT.md
-├── .gitignore
-├── server/
+ai-task-productivity-system/
+├── frontend/
+│   ├── public/
+│   │   └── favicon.svg
 │   ├── .env.example
 │   ├── .gitignore
+│   ├── index.html
 │   ├── package.json
-│   ├── tests/
-│   │   └── api.test.js                # 16 backend & security integration tests
+│   ├── vite.config.js
 │   └── src/
-│       ├── app.js                     # Express app, Helmet, CORS, routes, error handlers
-│       ├── server.js                  # Env validation, DB connection, graceful shutdown
-│       ├── config/
-│       │   ├── env.js                 # Centralized dotenv config & startup validation
-│       │   └── db.js                  # Mongoose connect/disconnect helpers
-│       ├── models/
-│       │   ├── User.js                # User schema, bcrypt pre-save hook, toJSON filter
-│       │   ├── Task.js                # Task + embedded Subtask schema & compound indexes
-│       │   └── RevokedToken.js        # JWT jti revocation list with MongoDB TTL index
-│       ├── middleware/
-│       │   ├── auth.middleware.js     # Bearer/cookie JWT verification + revocation check
-│       │   ├── validate.middleware.js # Zod schema validation for params, query, body
-│       │   └── error.middleware.js    # 404 & centralized error response formatter
-│       ├── validators/
-│       │   ├── auth.validator.js
-│       │   ├── task.validator.js
-│       │   └── ai.validator.js
-│       ├── controllers/
-│       │   ├── auth.controller.js
-│       │   ├── task.controller.js
-│       │   ├── dashboard.controller.js
-│       │   └── ai.controller.js
-│       ├── services/
-│       │   └── ai/
-│       │       ├── ai.service.js           # Provider selection & fallback orchestration
-│       │       ├── externalAi.provider.js  # OpenAI-compatible REST client (8s timeout)
-│       │       └── mockAi.provider.js      # Documented deterministic Mock AI engine
-│       ├── routes/
-│       │   ├── index.js
-│       │   ├── auth.routes.js
-│       │   ├── task.routes.js
-│       │   ├── dashboard.routes.js
-│       │   └── ai.routes.js
-│       └── utils/
-│           ├── ApiError.js
-│           ├── asyncHandler.js
-│           └── jwt.js
-└── client/
-    ├── .env.example
-    ├── .gitignore
-    ├── index.html
-    ├── package.json
-    ├── vite.config.js
-    └── src/
-        ├── main.jsx
-        ├── App.jsx
-        ├── styles/
-        │   └── global.css
-        ├── api/
-        │   ├── axiosClient.js         # Axios instance, JWT interceptor, 401 handler
-        │   ├── auth.api.js
-        │   ├── tasks.api.js
-        │   ├── dashboard.api.js
-        │   └── ai.api.js
-        ├── context/
-        │   ├── AuthContext.jsx
-        │   └── ToastContext.jsx
-        ├── hooks/
-        │   └── useDebounce.js
-        ├── utils/
-        │   └── taskHelpers.js
-        ├── components/
-        │   ├── common/
-        │   │   ├── Badges.jsx
-        │   │   ├── EmptyState.jsx
-        │   │   └── Spinner.jsx
-        │   ├── layout/
-        │   │   ├── AppLayout.jsx
-        │   │   └── ProtectedRoute.jsx
-        │   └── tasks/
-        │       ├── TaskCard.jsx
-        │       ├── TaskFilters.jsx
-        │       └── TaskModal.jsx
-        ├── pages/
-        │   ├── LoginPage.jsx
-        │   ├── RegisterPage.jsx
-        │   ├── DashboardPage.jsx
-        │   ├── TasksPage.jsx
-        │   └── AiAssistantPage.jsx
-        └── tests/
-            ├── setup.js
-            └── app.test.jsx           # 7 Vitest + React Testing Library tests
+│       ├── components/
+│       │   ├── common/                # Badges, EmptyState, Spinner
+│       │   └── tasks/                 # TaskCard, TaskFilters, TaskModal
+│       ├── pages/                     # Login, Register, Dashboard, Tasks, AI Assistant
+│       ├── layouts/                   # AppLayout, ProtectedRoute, PublicOnlyRoute
+│       ├── services/                  # Axios client & REST API wrappers
+│       ├── context/                   # AuthContext, ToastContext
+│       ├── hooks/                     # useDebounce
+│       ├── utils/                     # taskHelpers
+│       ├── styles/                    # global.css
+│       ├── tests/                     # Vitest + React Testing Library suite
+│       ├── App.jsx
+│       └── main.jsx
+│
+├── backend/
+│   ├── config/                        # env.js, db.js
+│   ├── controllers/                   # auth, task, dashboard, ai controllers
+│   ├── models/                        # User, Task (+subtasks), RevokedToken
+│   ├── routes/                        # Express routes
+│   ├── middleware/                    # auth, validate, error handlers
+│   ├── validators/                    # Zod input schemas
+│   ├── services/
+│   │   └── ai/                        # ai.service, externalAi.provider, mockAi.provider
+│   ├── utils/                         # ApiError, asyncHandler, jwt
+│   ├── tests/                         # api.test.js (Node test runner + Supertest)
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── app.js
+│   ├── package.json
+│   └── server.js
+│
+├── screenshots/                       # Place captured UI screenshots here
+├── README.md
+├── .gitignore
+├── TEST_CASES.md
+├── TEST_OUTPUT.md
+└── .env.example
 ```
 
 ---
@@ -181,14 +134,14 @@ vaishnavifullstack/
 
 ```text
 +-----------------------------------------------------------------------+
-|                    React.js SPA (client/ - :5173)                     |
+|                   React.js SPA (frontend/ - :5173)                    |
 |  AuthContext & ProtectedRoute -> Dashboard / Tasks / AI Assistant     |
 |  Axios Client (Bearer JWT + Cookie credentials + 401 interceptor)     |
 +-----------------------------------+-----------------------------------+
                                     | HTTP / JSON (/api/*)
                                     v
 +-----------------------------------------------------------------------+
-|               Express.js MVC API (server/ - :5000)                    |
+|               Express.js MVC API (backend/ - :5000)                   |
 |  Helmet + CORS Allowlist + JSON Limit (100kb) + Rate Limiters         |
 |  Routes -> Zod Validate -> JWT Auth Middleware -> Controllers         |
 |                                      |                                |
@@ -278,15 +231,15 @@ Protected endpoints accept `Authorization: Bearer <token>` or the `token` HTTP-o
 
 ### 1. Backend Setup
 ```bash
-cd server
+cd backend
 npm install
 cp .env.example .env
 ```
-Edit `server/.env` and provide your `MONGODB_URI` and a strong `JWT_SECRET` (at least 16 characters, 32+ recommended).
+Edit `backend/.env` and provide your `MONGODB_URI` and a strong `JWT_SECRET` (at least 16 characters, 32+ recommended).
 
 ### 2. Frontend Setup
 ```bash
-cd client
+cd frontend
 npm install
 cp .env.example .env
 ```
@@ -300,13 +253,15 @@ You can use either:
 - **Local MongoDB**: `MONGODB_URI=mongodb://127.0.0.1:27017/ai_task_manager`
 - **MongoDB Atlas**: `MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/ai_task_manager?retryWrites=true&w=majority`
 
-Mongoose connects via [db.js](file:///c:/Users/Asus/Desktop/vaishnavifullstack/server/src/config/db.js) and automatically creates indexes defined on `User`, `Task`, and `RevokedToken` (including the TTL index for revoked JWT cleanup).
+Mongoose connects via [db.js](./backend/config/db.js) and automatically creates indexes defined on `User`, `Task`, and `RevokedToken` (including the TTL index for revoked JWT cleanup).
 
 ---
 
 ## Environment Variable Configuration
 
-### Backend (`server/.env.example`)
+A combined template is available in the root [.env.example](./.env.example), alongside service-specific templates in `backend/.env.example` and `frontend/.env.example`.
+
+### Backend (`backend/.env.example`)
 | Variable | Required | Default | Description |
 |---|---|---|---|
 | `NODE_ENV` | No | `development` | Runtime environment (`development`, `production`, `test`) |
@@ -320,7 +275,7 @@ Mongoose connects via [db.js](file:///c:/Users/Asus/Desktop/vaishnavifullstack/s
 | `AI_MODEL` | No | `gpt-4o-mini` | Model name sent to external AI endpoint |
 | `AI_BASE_URL` | No | `https://api.openai.com/v1` | Base URL for OpenAI-compatible `/chat/completions` API |
 
-### Frontend (`client/.env.example`)
+### Frontend (`frontend/.env.example`)
 | Variable | Required | Default | Description |
 |---|---|---|---|
 | `VITE_API_BASE_URL` | No | `http://localhost:5000/api` | Backend API base URL for Axios client |
@@ -333,13 +288,13 @@ Open two terminals from the repository root:
 
 **Terminal 1 — Backend API (`http://localhost:5000`)**
 ```bash
-cd server
+cd backend
 npm run dev
 ```
 
 **Terminal 2 — React Frontend (`http://localhost:5173`)**
 ```bash
-cd client
+cd frontend
 npm run dev
 ```
 
@@ -349,10 +304,10 @@ Open `http://localhost:5173` in your browser, register an account, and start cre
 
 ## AI Integration & External APIs Used
 
-All AI logic lives on the backend in `server/src/services/ai/`. **No API keys are ever stored in or sent to the frontend.**
+All AI logic lives on the backend in `backend/services/ai/`. **No API keys are ever stored in or sent to the frontend.**
 
 1. **External AI API (`externalAi.provider.js`)**:
-   - Integrates with an OpenAI-compatible Chat Completions REST API (`POST {AI_BASE_URL}/chat/completions`, JSON response mode) when `AI_API_KEY` is configured in `server/.env` and `AI_PROVIDER` is not `'mock'`.
+   - Integrates with an OpenAI-compatible Chat Completions REST API (`POST {AI_BASE_URL}/chat/completions`, JSON response mode) when `AI_API_KEY` is configured in `backend/.env` and `AI_PROVIDER` is not `'mock'`.
    - Enforces an 8-second `AbortController` timeout and explicitly handles HTTP `429` rate limits and malformed responses.
 2. **Documented Mock AI Engine (`mockAi.provider.js`)**:
    - Runs automatically when `AI_API_KEY` is empty (or as a fallback if the external API fails or returns `429`).
@@ -367,44 +322,42 @@ All AI logic lives on the backend in `server/src/services/ai/`. **No API keys ar
 
 - **JWT with MongoDB `RevokedToken` Blacklist**: Pure stateless JWTs cannot be invalidated on logout before expiration. Storing revoked `jti` identifiers in a TTL-indexed MongoDB collection keeps stateless verification fast while making `POST /api/auth/logout` genuinely revoke tokens. Trade-off: adds one lightweight indexed existence query per authenticated request.
 - **Embedded `subtasks` on `Task`**: Storing actionable steps as subdocuments on `Task` ensures tasks and checklists load atomically in a single query without joins. Trade-off: capped at 20 steps per task (`task.validator.js`) to keep document size bounded.
-- **Dual-Mode AI Orchestrator (`external` + `mock` fallback)**: Allows evaluators to run the complete application immediately with zero paid API keys while supporting live LLM integration simply by setting `AI_API_KEY` in `server/.env`.
+- **Dual-Mode AI Orchestrator (`external` + `mock` fallback)**: Allows evaluators to run the complete application immediately with zero paid API keys while supporting live LLM integration simply by setting `AI_API_KEY` in `backend/.env`.
 - **Zod Request Validation + Express 5**: Express 5 exposes `req.query` as a read-only getter, so `validate.middleware.js` writes parsed `params`, `query`, and `body` into `req.validated` and rejects unexpected object payloads (such as `$ne`/`$gt` NoSQL operators) with structured `400` errors.
-- **Custom CSS Design System over Heavy UI Frameworks**: Provides predictable responsive layouts (`1120px`, `960px`, `640px` breakpoints) with a small production bundle (`~20.5 kB` CSS gzipped to `4.44 kB`).
+- **Custom CSS Design System over Heavy UI Frameworks**: Provides predictable responsive layouts (`1120px`, `960px`, `640px` breakpoints) with a small production bundle (`~20.6 kB` CSS gzipped to `4.45 kB`).
 
 ---
 
 ## Screenshots
 
-> No screenshots are bundled in this repository yet. After launching the application locally (`http://localhost:5173`), you can capture and place screenshots under `docs/screenshots/` for:
-> - Login & Registration Pages
-> - Productivity Dashboard (KPI Cards, Completion Progress & AI Suggestions)
-> - Task Management (Cards/Table Views, Filters & AI Task Modal)
-> - AI Productivity Assistant Studio
-> - Mobile Navigation Drawer
+- [Login page](./screenshots/01-login.png)
+- [Registration page](./screenshots/02-register.png)
+- [Dashboard](./screenshots/03-dashboard.jpeg)
+- [Create task modal](./screenshots/04-create-task-modal.jpeg)
 
 ---
 
 ## Testing Instructions
 
-### Backend Integration & Security Tests (`server/`)
+### Backend Integration & Security Tests (`backend/`)
 Uses `node:test`, `supertest`, and `mongodb-memory-server` (no external MongoDB required to run tests):
 ```bash
-cd server
+cd backend
 npm test
 ```
 Verified output: **16 / 16 tests passing across 7 suites**.
 
-### Frontend Unit & Integration Tests (`client/`)
+### Frontend Unit & Integration Tests (`frontend/`)
 Uses Vitest, JSDOM, and React Testing Library:
 ```bash
-cd client
+cd frontend
 npm test
 ```
 Verified output: **7 / 7 tests passing**.
 
-### Production Frontend Build (`client/`)
+### Production Frontend Build (`frontend/`)
 ```bash
-cd client
+cd frontend
 npm run build
 ```
 
